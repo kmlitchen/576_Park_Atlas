@@ -91,7 +91,7 @@
     infoBubble.style.zIndex = "99";
     infoBubble.style.overflow = "hidden";
 
-    document.body.appendChild(infoBubble);
+    //document.body.appendChild(infoBubble);
 
     const infoBubbleHeader = document.getElementById("infoBubbleHeader");
     const infoBubbleContent = document.getElementById("infoBubbleContent");
