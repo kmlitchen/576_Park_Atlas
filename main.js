@@ -69,91 +69,91 @@
     updateTitleForScreenSize();
     window.addEventListener("resize", updateTitleForScreenSize);
 
-    // info bubble:
-    const infoBubble = document.createElement("div");
-    infoBubble.innerHTML = `
-    <div id="infoBubbleHeader"><b>Information</b></div>
-    <div id="infoBubbleContent"><em>The many parks in the Madison, WI, area!</em><br><br>
-    Mark which parks you’ve visited, rate them, and write reviews!  If you know of or encounter something wrong with or in the park, you can report it. <br><br> 
-    Press the <b>pen</b> icon on the left to open the <b>Editor</b>, which lets you Select a park and review it, or mark an Incident.  Use the red <b>Incident</b> button at the bottom of the Editor to mark an incident. <br><br> 
-    The two buttons above the Editor button show you the map Legend and the map style choices.  The circle with crosshairs is the Find My Location button.<br><br>
-    <em>Enjoy!</em></div>
-    `;
-    infoBubble.style.position = "absolute";
-    infoBubble.style.left = "15px";
-    infoBubble.style.top = "65px";
-    infoBubble.style.width = "67px";
-    infoBubble.style.padding = "15px";
-    infoBubble.style.background = "white";
-    infoBubble.style.borderRadius = "10px";
-    infoBubble.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
-    infoBubble.style.fontFamily = "Arial, sans-serif";
-    infoBubble.style.zIndex = "99";
-    infoBubble.style.overflow = "hidden";
+    // // info bubble:
+    // const infoBubble = document.createElement("div");
+    // infoBubble.innerHTML = `
+    // <div id="infoBubbleHeader"><b>Information</b></div>
+    // <div id="infoBubbleContent"><em>The many parks in the Madison, WI, area!</em><br><br>
+    // Mark which parks you’ve visited, rate them, and write reviews!  If you know of or encounter something wrong with or in the park, you can report it. <br><br> 
+    // Press the <b>pen</b> icon on the left to open the <b>Editor</b>, which lets you Select a park and review it, or mark an Incident.  Use the red <b>Incident</b> button at the bottom of the Editor to mark an incident. <br><br> 
+    // The two buttons above the Editor button show you the map Legend and the map style choices.  The circle with crosshairs is the Find My Location button.<br><br>
+    // <em>Enjoy!</em></div>
+    // `;
+    // infoBubble.style.position = "absolute";
+    // infoBubble.style.left = "15px";
+    // infoBubble.style.top = "65px";
+    // infoBubble.style.width = "67px";
+    // infoBubble.style.padding = "15px";
+    // infoBubble.style.background = "white";
+    // infoBubble.style.borderRadius = "10px";
+    // infoBubble.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
+    // infoBubble.style.fontFamily = "Arial, sans-serif";
+    // infoBubble.style.zIndex = "99";
+    // infoBubble.style.overflow = "hidden";
 
-    //document.body.appendChild(infoBubble);
+    // //document.body.appendChild(infoBubble);
 
-    const infoBubbleHeader = document.getElementById("infoBubbleHeader");
-    const infoBubbleContent = document.getElementById("infoBubbleContent");
+    // const infoBubbleHeader = document.getElementById("infoBubbleHeader");
+    // const infoBubbleContent = document.getElementById("infoBubbleContent");
 
-    infoBubbleHeader.style.padding = "7px";
-    infoBubbleHeader.style.fontWeight = "bold";
-    infoBubbleHeader.style.background = "#f5f5f5";
-    infoBubbleHeader.style.borderRadius = "5px";
-    infoBubbleHeader.style.cursor = "default";
+    // infoBubbleHeader.style.padding = "7px";
+    // infoBubbleHeader.style.fontWeight = "bold";
+    // infoBubbleHeader.style.background = "#f5f5f5";
+    // infoBubbleHeader.style.borderRadius = "5px";
+    // infoBubbleHeader.style.cursor = "default";
 
-    infoBubbleContent.style.paddingTop = "0";
+    // infoBubbleContent.style.paddingTop = "0";
 
-    // info bubble mobile behavior.
-    function updateInfoBubbleForScreenSize() {
-        const isMobile = window.innerWidth <= 768;
+    // // info bubble mobile behavior.
+    // function updateInfoBubbleForScreenSize() {
+    //     const isMobile = window.innerWidth <= 768;
 
-        if (isMobile) {
-            infoBubble.style.width = "67px";
-            infoBubble.style.top = "65px";
-            infoBubble.style.left = "10px";
-            infoBubble.style.padding = "5px";
-            infoBubbleHeader.style.cursor = "pointer";
-            infoBubbleHeader.style.borderRadius = "5px";
-            infoBubbleHeader.innerText = "▼ Info";
+    //     if (isMobile) {
+    //         infoBubble.style.width = "67px";
+    //         infoBubble.style.top = "65px";
+    //         infoBubble.style.left = "10px";
+    //         infoBubble.style.padding = "5px";
+    //         infoBubbleHeader.style.cursor = "pointer";
+    //         infoBubbleHeader.style.borderRadius = "5px";
+    //         infoBubbleHeader.innerText = "▼ Info";
 
-            // Start collapsed on mobile unless explicitly opened
-            if (!infoBubble.dataset.expanded) {
-            infoBubble.dataset.expanded = "false";
-            infoBubbleContent.style.display = "none";
-            }
-        } else {
-            infoBubble.style.width = "260px";
-            infoBubble.style.top = "65px";
-            infoBubble.style.left = "15px";
-            infoBubbleHeader.style.cursor = "default";
-            infoBubbleHeader.innerText = "Information";
-            infoBubbleContent.style.display = "block";
-            infoBubble.dataset.expanded = "true";
-        }
-    }
+    //         // Start collapsed on mobile unless explicitly opened
+    //         if (!infoBubble.dataset.expanded) {
+    //         infoBubble.dataset.expanded = "false";
+    //         infoBubbleContent.style.display = "none";
+    //         }
+    //     } else {
+    //         infoBubble.style.width = "260px";
+    //         infoBubble.style.top = "65px";
+    //         infoBubble.style.left = "15px";
+    //         infoBubbleHeader.style.cursor = "default";
+    //         infoBubbleHeader.innerText = "Information";
+    //         infoBubbleContent.style.display = "block";
+    //         infoBubble.dataset.expanded = "true";
+    //     }
+    // }
 
-    infoBubbleHeader.addEventListener("click", function () {
-        const isMobile = window.innerWidth <= 768;
-        if (!isMobile) return;
+    // infoBubbleHeader.addEventListener("click", function () {
+    //     const isMobile = window.innerWidth <= 768;
+    //     if (!isMobile) return;
 
-        const expanded = infoBubble.dataset.expanded === "true";
+    //     const expanded = infoBubble.dataset.expanded === "true";
 
-        if (expanded) {
-            infoBubble.style.width = "80px";
-            infoBubbleContent.style.display = "none";
-            infoBubbleHeader.innerText = "▼ Info";
-            infoBubble.dataset.expanded = "false";
-        } else {
-            infoBubble.style.width = "280px";
-            infoBubbleContent.style.display = "block";
-            infoBubbleHeader.innerText = "▲ Information";
-            infoBubble.dataset.expanded = "true";
-        }
-    });
+    //     if (expanded) {
+    //         infoBubble.style.width = "80px";
+    //         infoBubbleContent.style.display = "none";
+    //         infoBubbleHeader.innerText = "▼ Info";
+    //         infoBubble.dataset.expanded = "false";
+    //     } else {
+    //         infoBubble.style.width = "280px";
+    //         infoBubbleContent.style.display = "block";
+    //         infoBubbleHeader.innerText = "▲ Information";
+    //         infoBubble.dataset.expanded = "true";
+    //     }
+    // });
 
-    updateInfoBubbleForScreenSize();
-    window.addEventListener("resize", updateInfoBubbleForScreenSize);
+    // updateInfoBubbleForScreenSize();
+    // window.addEventListener("resize", updateInfoBubbleForScreenSize);
 
         
     // map view + properties:
